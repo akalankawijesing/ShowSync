@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Zap } from 'lucide-react';
 
@@ -20,7 +21,11 @@ const CATEGORY_CHIPS = [
 ];
 
 export default function HeroStrip() {
-  const greeting = getGreeting();
+  const [greeting, setGreeting] = useState({ emoji: '🌅', text: "What's on today?", energy: 'Morning vibes 🎶' });
+
+  useEffect(() => {
+    setGreeting(getGreeting());
+  }, []);
 
   return (
     <div className="px-4 pt-5 pb-2 max-w-5xl mx-auto">

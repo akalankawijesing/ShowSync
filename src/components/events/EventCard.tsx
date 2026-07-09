@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, MapPin, ExternalLink, Heart, Ticket } from 'lucide-react';
 import { FestEvent } from '@/lib/types';
@@ -22,8 +23,13 @@ interface EventCardProps {
 
 export default function EventCard({ event, index = 0 }: EventCardProps) {
   const { toggleInterest, isInterested } = useAppStore();
-  const interested = isInterested(event.id);
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const interested = mounted ? isInterested(event.id) : false;
   const imageUrl = event.imageUrl || EVENT_IMAGES[event.category];
 
   return (
