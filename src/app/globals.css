@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   FEST ECHO — Premium Dark Mode Design System
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Core Dark Palette ─────────────────────────────────────────────────── */
+  --bg:              #0F0F1A;
+  --surface:         #1A1A2E;
+  --surface-raised:  #21213A;
+  --surface-high:    #2A2A45;
+
+  /* ── Accent Colors ─────────────────────────────────────────────────────── */
+  --saffron:         #FF6B35;
+  --saffron-glow:    rgba(255, 107, 53, 0.35);
+  --cyan:            #00D4FF;
+  --cyan-glow:       rgba(0, 212, 255, 0.3);
+  --magenta:         #FF00AA;
+  --magenta-glow:    rgba(255, 0, 170, 0.3);
+  --gold:            #F4A261;
+  --gold-glow:       rgba(244, 162, 97, 0.35);
+
+  /* ── Text ──────────────────────────────────────────────────────────────── */
+  --text-primary:    #F0F0F5;
+  --text-secondary:  #C0C0CC;
+  --text-muted:      #A0A0A0;
+  --text-dim:        #606070;
+
+  /* ── Borders ───────────────────────────────────────────────────────────── */
+  --border:          rgba(255, 255, 255, 0.06);
+  --border-accent:   rgba(255, 107, 53, 0.2);
+  --border-cyan:     rgba(0, 212, 255, 0.2);
+
+  /* ── Shadows / Glows ───────────────────────────────────────────────────── */
+  --shadow-card:     0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover:    0 8px 40px rgba(0, 0, 0, 0.55);
+  --glow-saffron:    0 0 20px rgba(255, 107, 53, 0.4), 0 0 60px rgba(255, 107, 53, 0.15);
+  --glow-cyan:       0 0 20px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 212, 255, 0.15);
+  --glow-gold:       0 0 16px rgba(244, 162, 97, 0.5), 0 0 40px rgba(244, 162, 97, 0.2);
+  --glow-magenta:    0 0 20px rgba(255, 0, 170, 0.4), 0 0 60px rgba(255, 0, 170, 0.15);
+
+  /* ── Radii ─────────────────────────────────────────────────────────────── */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Reset & Base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+/* ── Custom Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--saffron), var(--cyan));
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FULLCALENDAR — Dark Mode Overrides
+   ═══════════════════════════════════════════════════════════════════════════ */
+.fc {
+  --fc-border-color:      rgba(255, 255, 255, 0.06);
+  --fc-today-bg-color:    rgba(255, 107, 53, 0.08);
+  --fc-event-bg-color:    transparent;
+  --fc-button-bg-color:   var(--surface-high);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: var(--saffron);
+  --fc-button-active-bg-color: var(--saffron);
+  --fc-page-bg-color:     transparent;
+  background: transparent;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Toolbar title — large and bold */
+.fc .fc-toolbar-title {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+/* Prev / Next buttons */
+.fc .fc-button {
+  border-radius: 10px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 0.45rem 0.9rem !important;
+  transition: all 0.2s ease !important;
+  background: var(--surface-high) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+}
+.fc .fc-button:hover {
+  background: var(--saffron) !important;
+  border-color: var(--saffron) !important;
+  color: white !important;
+  box-shadow: var(--glow-saffron) !important;
+}
+.fc .fc-button:focus { outline: none !important; box-shadow: none !important; }
+.fc .fc-button-active {
+  background: var(--saffron) !important;
+  border-color: var(--saffron) !important;
+  color: white !important;
+}
+
+/* Day-of-week headers */
+.fc .fc-col-header-cell-cushion {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 0 !important;
+  text-decoration: none !important;
+}
+
+/* Day number */
+.fc .fc-daygrid-day-number {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.2rem 0.35rem !important;
+  text-decoration: none !important;
+}
+
+/* Today cell */
+.fc .fc-daygrid-day.fc-day-today {
+  background: rgba(255, 107, 53, 0.06) !important;
+}
+
+/* Day cell hover */
+.fc .fc-daygrid-day {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.fc .fc-daygrid-day:hover {
+  background: rgba(0, 212, 255, 0.04) !important;
+}
+
+/* Other-month days */
+.fc .fc-daygrid-day.fc-day-other .fc-daygrid-day-number {
+  color: var(--text-dim) !important;
+  opacity: 0.5;
+}
+
+/* Hide default event blocks — using custom dot render */
+.fc-event { display: none !important; }
+.fc .fc-daygrid-day-events { margin: 0 !important; min-height: 0 !important; }
+
+/* Remove cell border lines — use subtle hairlines */
+.fc-theme-standard td,
+.fc-theme-standard th { border-color: rgba(255,255,255,0.04) !important; }
+.fc-theme-standard .fc-scrollgrid { border-color: rgba(255,255,255,0.04) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Shimmer — dark variant */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(42, 42, 69, 0.6) 25%,
+    rgba(60, 60, 90, 0.9) 50%,
+    rgba(42, 42, 69, 0.6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* Neon pulse for dots */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.3); }
+}
+.dot-pulse { animation: dot-pulse 2.4s ease-in-out infinite; }
+
+/* Glow sweep for weekend banner */
+@keyframes glow-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.glow-sweep {
+  background-size: 200% auto;
+  animation: glow-sweep 3s linear infinite;
+}
+
+/* Float for weekend banner */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-3px); }
+}
+.float { animation: float 3s ease-in-out infinite; }
+
+/* Pull-to-refresh spinner */
+@keyframes spin-glow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin-glow { animation: spin-glow 0.8s linear infinite; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MASONRY GRID
+   ═══════════════════════════════════════════════════════════════════════════ */
+.masonry-grid {
+  columns: 2;
+  column-gap: 10px;
+}
+@media (min-width: 480px) { .masonry-grid { columns: 2; column-gap: 12px; } }
+@media (min-width: 1024px) { .masonry-grid { columns: 3; column-gap: 14px; } }
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Glass morphism — dark */
+.glass-dark {
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Text gradients */
+.gradient-text-saffron {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-cyan {
+  background: linear-gradient(135deg, var(--cyan), #7DF9FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-festival {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--magenta) 50%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Neon borders */
+.border-glow-cyan  { border: 1px solid var(--border-cyan);   box-shadow: 0 0 12px rgba(0,212,255,0.15); }
+.border-glow-saffron { border: 1px solid var(--border-accent); box-shadow: 0 0 12px rgba(255,107,53,0.15); }

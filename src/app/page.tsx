@@ -1,65 +1,117 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import dynamic from 'next/dynamic';
+import { motion } from 'framer-motion';
+import Header from '@/components/layout/Header';
+import HeroStrip from '@/components/layout/HeroStrip';
+import BottomSheet from '@/components/sheets/BottomSheet';
+import SidePanel from '@/components/sheets/SidePanel';
+import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
+
+// Dynamically import FullCalendar to avoid SSR issues
+const EventCalendar = dynamic(() => import('@/components/calendar/EventCalendar'), {
+  ssr: false,
+  loading: () => (
+    <div
+      className="mx-4 rounded-2xl h-96 shimmer"
+      style={{ border: '1px solid rgba(255,107,53,0.1)' }}
+    />
+  ),
+});
+
+export default function HomePage() {
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-dvh" style={{ background: 'var(--cream)' }}>
+      {/* Sticky header */}
+      <Header />
+
+      {/* Desktop layout: calendar left, panel right */}
+      <div className="lg:flex lg:max-w-6xl lg:mx-auto lg:gap-0">
+        {/* Left / main column */}
+        <div className="lg:flex-1 lg:min-w-0 pb-10">
+          {/* Greeting + category chips */}
+          <HeroStrip />
+
+          {/* Calendar */}
+          <EventCalendar />
+
+          {/* Subtle footer hint */}
+          <motion.p
+            className="text-center text-xs mt-6 mb-2 px-4"
+            style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-outfit)' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            ✨ Tap any highlighted date to explore events &amp; memories
+          </motion.p>
+
+          {/* Upcoming featured events quick-scroll strip */}
+          <UpcomingStrip />
         </div>
-      </main>
-    </div>
+
+        {/* Desktop: side panel lives in layout flow */}
+        {isDesktop && (
+          <div className="lg:w-[420px] lg:shrink-0">
+            <SidePanel />
+          </div>
+        )}
+      </div>
+
+      {/* Mobile: bottom sheet */}
+      {!isDesktop && <BottomSheet />}
+    </main>
+  );
+}
+
+// ── Upcoming featured events quick strip ─────────────────────────────────────
+import { EVENTS } from '@/lib/data';
+import { useAppStore } from '@/lib/store/useAppStore';
+import EventCard from '@/components/events/EventCard';
+
+const FEATURED = EVENTS.filter((e) => e.featured).slice(0, 4);
+
+function UpcomingStrip() {
+  const { setSelectedDate, openPanel, setLoading } = useAppStore();
+
+  function handleCardClick(date: string) {
+    setSelectedDate(date);
+    openPanel();
+    setLoading(true);
+    setTimeout(() => setLoading(false), 650);
+  }
+
+  return (
+    <section className="mt-6 px-4">
+      <motion.div
+        className="flex items-center justify-between mb-3"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+      >
+        <h2
+          className="text-base font-bold"
+          style={{ fontFamily: 'var(--font-outfit)', color: 'var(--dark)', letterSpacing: '-0.02em' }}
+        >
+          🔥 Featured Events
+        </h2>
+        <button
+          className="text-xs font-semibold"
+          style={{ color: 'var(--saffron)', fontFamily: 'var(--font-outfit)' }}
+        >
+          See all →
+        </button>
+      </motion.div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {FEATURED.map((event, i) => (
+          <div key={event.id} onClick={() => handleCardClick(event.date)} className="cursor-pointer">
+            <EventCard event={event} index={i} />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
